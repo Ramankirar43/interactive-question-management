@@ -14,6 +14,7 @@ export const Question: React.FC<QuestionProps> = ({ question, onUpdate, onDelete
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(question.title);
   const [editResource, setEditResource] = useState(question.resource);
+  const [editProblemUrl, setEditProblemUrl] = useState(question.problemUrl || '');
 
   const {
     attributes,
@@ -32,7 +33,11 @@ export const Question: React.FC<QuestionProps> = ({ question, onUpdate, onDelete
 
   const handleSave = () => {
     if (editTitle.trim()) {
-      onUpdate({ title: editTitle.trim(), resource: editResource.trim() });
+      onUpdate({ 
+        title: editTitle.trim(), 
+        resource: editResource.trim(),
+        problemUrl: editProblemUrl.trim()
+      });
       setIsEditing(false);
     }
   };
@@ -44,6 +49,7 @@ export const Question: React.FC<QuestionProps> = ({ question, onUpdate, onDelete
     } else if (e.key === 'Escape') {
       setEditTitle(question.title);
       setEditResource(question.resource);
+      setEditProblemUrl(question.problemUrl || '');
       setIsEditing(false);
     }
   };
@@ -82,6 +88,14 @@ export const Question: React.FC<QuestionProps> = ({ question, onUpdate, onDelete
           />
           <input
             type="text"
+            value={editProblemUrl}
+            onChange={(e) => setEditProblemUrl(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Problem URL"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <input
+            type="text"
             value={editResource}
             onChange={(e) => setEditResource(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -99,6 +113,7 @@ export const Question: React.FC<QuestionProps> = ({ question, onUpdate, onDelete
               onClick={() => {
                 setEditTitle(question.title);
                 setEditResource(question.resource);
+                setEditProblemUrl(question.problemUrl || '');
                 setIsEditing(false);
               }}
               className="px-3 py-1.5 bg-gray-100 text-gray-700 text-sm rounded-lg hover:bg-gray-200"
@@ -137,16 +152,28 @@ export const Question: React.FC<QuestionProps> = ({ question, onUpdate, onDelete
                   <span className="text-xs text-gray-400">#{question.questionId}</span>
                 )}
               </div>
-              {question.resource && (
-                <a
-                  href={question.resource}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-primary hover:underline mt-2 inline-block"
-                >
-                  View Problem →
-                </a>
-              )}
+              <div className="flex gap-3 mt-2">
+                {question.problemUrl && (
+                  <a
+                    href={question.problemUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-primary hover:underline font-medium"
+                  >
+                    Problem Link →
+                  </a>
+                )}
+                {question.resource && (
+                  <a
+                    href={question.resource}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-blue-600 hover:underline font-medium"
+                  >
+                    Resource/Solution →
+                  </a>
+                )}
+              </div>
             </div>
 
             <div className="flex gap-1">

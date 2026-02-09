@@ -91,7 +91,7 @@ export const SubTopic: React.FC<SubTopicProps> = ({ topicId, subTopic, searchQue
     }
   };
 
-  const handleAddQuestion = async (title: string, difficulty: string = 'Medium', resource: string = '') => {
+  const handleAddQuestion = async (title: string, difficulty: string = 'Medium', resource: string = '', problemUrl: string = '') => {
     addToHistory();
     const newQuestion: Omit<QuestionType, 'id' | 'order'> = {
       questionId: '',
@@ -99,7 +99,7 @@ export const SubTopic: React.FC<SubTopicProps> = ({ topicId, subTopic, searchQue
       resource,
       difficulty,
       platform: 'LeetCode',
-      problemUrl: '',
+      problemUrl,
       tag: '',
     };
     const updated = await addQuestion(topicId, subTopic.id, newQuestion, topics);

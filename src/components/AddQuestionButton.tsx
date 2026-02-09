@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 interface AddQuestionButtonProps {
-  onAdd: (title: string, difficulty: string, resource: string) => void;
+  onAdd: (title: string, difficulty: string, resource: string, problemUrl: string) => void;
   placeholder?: string;
   className?: string;
 }
@@ -11,13 +11,15 @@ export const AddQuestionButton: React.FC<AddQuestionButtonProps> = ({ onAdd, pla
   const [title, setTitle] = useState('');
   const [difficulty, setDifficulty] = useState('Medium');
   const [resource, setResource] = useState('');
+  const [problemUrl, setProblemUrl] = useState('');
 
   const handleSubmit = () => {
     if (title.trim()) {
-      onAdd(title.trim(), difficulty, resource.trim());
+      onAdd(title.trim(), difficulty, resource.trim(), problemUrl.trim());
       setTitle('');
       setDifficulty('Medium');
       setResource('');
+      setProblemUrl('');
       setIsAdding(false);
     }
   };
@@ -29,6 +31,7 @@ export const AddQuestionButton: React.FC<AddQuestionButtonProps> = ({ onAdd, pla
       setTitle('');
       setDifficulty('Medium');
       setResource('');
+      setProblemUrl('');
       setIsAdding(false);
     }
   };
@@ -48,10 +51,18 @@ export const AddQuestionButton: React.FC<AddQuestionButtonProps> = ({ onAdd, pla
           />
           <input
             type="url"
+            value={problemUrl}
+            onChange={(e) => setProblemUrl(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Problem URL (e.g. LeetCode)"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <input
+            type="url"
             value={resource}
             onChange={(e) => setResource(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Resource URL (optional)"
+            placeholder="Resource URL (e.g. YouTube)"
             className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
           <div className="flex gap-2">
@@ -75,6 +86,7 @@ export const AddQuestionButton: React.FC<AddQuestionButtonProps> = ({ onAdd, pla
                 setTitle('');
                 setDifficulty('Medium');
                 setResource('');
+                setProblemUrl('');
                 setIsAdding(false);
               }}
               className="px-3 py-2 bg-gray-200 text-gray-700 text-sm rounded-lg hover:bg-gray-300"
